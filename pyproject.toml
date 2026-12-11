@@ -1,0 +1,53 @@
+# pip이 이 서비스를 설치할 때 사용할 Python 패키지 빌드 도구입니다.
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+# 서비스의 기본 정보입니다. 로컬 도구와 컨테이너 모두 Python 3.12를 사용합니다.
+[project]
+name = "tradeflow-identity"
+version = "0.1.0"
+description = "TradeFlow 사용자 계정 및 인증 서비스"
+requires-python = ">=3.12,<3.13"
+
+# 현재 회원가입·로그인·토큰 처리에 필요한 직접 의존성을 고정합니다.
+# 각 패키지가 추가로 설치하는 하위 의존성까지 고정하는 잠금 파일은 아닙니다.
+dependencies = [
+    # HTTP API를 정의하는 프레임워크와 해당 앱을 실행하는 ASGI 서버입니다.
+    "fastapi==0.162.0",
+    "uvicorn[standard]==0.54.0",
+
+    # 요청 데이터의 형식을 검증하고 환경 변수에서 설정을 읽습니다.
+    "pydantic==2.14.3",
+    "pydantic-settings==2.16.2",
+
+    # DB 모델·쿼리, PostgreSQL 연결, DB 구조 변경 이력을 각각 담당합니다.
+    # binary 옵션은 PostgreSQL 연결용 구성 요소를 컴파일 없이 설치합니다.
+    "SQLAlchemy==2.1.8",
+    "psycopg[binary]==3.3.8",
+    "alembic==1.20.1",
+
+    # 비밀번호 원문 대신 Argon2 해시를 저장하고 검증할 때 사용합니다.
+    "pwdlib[argon2]==0.3.1",
+
+    # JWT를 생성·검증합니다. crypto 옵션은 RS256에 필요한 암호화 라이브러리를 설치합니다.
+    "PyJWT[crypto]==2.15.1",
+]
+
+# 개발·테스트 환경에서 선택적으로 설치할 패키지입니다.
+# pytest는 테스트를 실행하고, httpx는 FastAPI API 테스트의 HTTP 클라이언트로 사용합니다.
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.28.1",
+]
+
+# 다음 단계에서 작성할 src/tradeflow_identity 패키지를 설치 대상으로 찾습니다.
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tradeflow_identity*"]
+namespaces = false
+
+# 테스트 실행 시 tests 디렉터리에서 테스트 파일을 찾습니다.
+[tool.pytest.ini_options]
+testpaths = ["tests"]

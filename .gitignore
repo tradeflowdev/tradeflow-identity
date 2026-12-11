@@ -1,0 +1,29 @@
+# 로컬 환경 설정에는 비밀번호와 인증정보가 들어갈 수 있어 제외합니다.
+# 실제 값이 없는 설정 예제 파일은 Git으로 관리합니다.
+.env
+.env.*
+!.env.example
+
+# 로컬 JWT 서명용 개인키와 검증용 공개키는 각 환경에서 생성합니다.
+.secrets/
+
+# 가상환경과 Python 바이트코드는 각 실행 환경에서 다시 생성합니다.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# 테스트 실행과 커버리지 측정으로 생성되는 결과를 제외합니다.
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# 패키지 설치와 빌드 과정에서 자동 생성되는 파일을 제외합니다.
+build/
+dist/
+*.egg-info/
+
+# macOS가 자동으로 만드는 폴더 표시 정보를 제외합니다.
+.DS_Store
