@@ -50,6 +50,10 @@ class Settings(BaseSettings):
     aws_region: str | None = Field(default=None, min_length=1)
     kms_key_arn: str | None = Field(default=None, min_length=1)
 
+    # 로컬 Envelope Encryption 마스터 키의 파일 경로입니다. JWT PEM과 별도로 관리합니다.
+    # 아직 키 등록 기능을 쓰지 않는 환경에서는 파일을 요구하지 않습니다.
+    local_master_key_path: FilePath | None = None
+
     @field_validator("aws_region", "kms_key_arn")
     @classmethod
     def validate_kms_setting_whitespace(cls, value: str | None) -> str | None:

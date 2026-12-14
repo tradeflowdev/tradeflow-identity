@@ -32,6 +32,9 @@ dependencies = [
 
     # JWT를 생성·검증합니다. crypto 옵션은 RS256에 필요한 암호화 라이브러리를 설치합니다.
     "PyJWT[crypto]==2.15.1",
+
+    # 거래소 키의 Envelope Encryption에서 AES-GCM 암호화·변조 검증에 사용합니다.
+    "cryptography==51.0.0",
 ]
 
 # 개발·테스트 환경에서 선택적으로 설치할 패키지입니다.
