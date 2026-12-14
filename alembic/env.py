@@ -13,7 +13,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(messa
 logger = logging.getLogger("alembic.env")
 
 
-# 회원 모델을 불러와 public 스키마의 테이블 정의를 metadata에 등록합니다.
+# models 모듈을 불러오면 회원·토큰·거래소 키 모델이 공통 metadata에 등록됩니다.
 target_metadata = User.metadata
 
 
