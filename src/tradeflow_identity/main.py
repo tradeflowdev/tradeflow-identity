@@ -8,6 +8,7 @@ from tradeflow_identity.config import get_settings
 from tradeflow_identity.health import database_is_ready
 from tradeflow_identity.routes import router as auth_router
 from tradeflow_identity.upbit_routes import router as upbit_router
+from tradeflow_identity.internal_credentials import router as internal_credentials_router
 
 
 # Uvicorn이 불러와 실행할 앱입니다. 제목과 버전은 API 문서에도 표시됩니다.
@@ -30,6 +31,7 @@ app.add_middleware(
 # 인증 라우터를 앱에 등록해 회원가입·로그인을 처리하고 API 문서에 표시합니다.
 app.include_router(auth_router)
 app.include_router(upbit_router)
+app.include_router(internal_credentials_router)
 
 
 # HTTP 요청을 처리할 수 있는지 확인하는 생존 상태 검사입니다.

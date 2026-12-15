@@ -54,6 +54,10 @@ class Settings(BaseSettings):
     # 아직 키 등록 기능을 쓰지 않는 환경에서는 파일을 요구하지 않습니다.
     local_master_key_path: FilePath | None = None
 
+    # Trading만 내부 키 조회 API를 호출할 수 있게 하는 별도의 서버 간 인증값입니다.
+    # 사용자 JWT와 구분하며 미설정이면 내부 키 조회를 허용하지 않습니다.
+    trading_service_token: SecretStr | None = Field(default=None, min_length=1)
+
     @field_validator("aws_region", "kms_key_arn")
     @classmethod
     def validate_kms_setting_whitespace(cls, value: str | None) -> str | None:
