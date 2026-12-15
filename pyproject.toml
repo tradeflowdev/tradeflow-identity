@@ -35,14 +35,16 @@ dependencies = [
 
     # 거래소 키의 Envelope Encryption에서 AES-GCM 암호화·변조 검증에 사용합니다.
     "cryptography==51.0.0",
+
+    # Upbit에 비동기 HTTP 조회 요청을 보냅니다. API 테스트에서도 같은 패키지를 씁니다.
+    "httpx==0.28.1",
 ]
 
 # 개발·테스트 환경에서 선택적으로 설치할 패키지입니다.
-# pytest는 테스트를 실행하고, httpx는 FastAPI API 테스트의 HTTP 클라이언트로 사용합니다.
+# pytest는 테스트를 실행합니다. HTTP 클라이언트 httpx는 런타임 의존성과 공유합니다.
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
-    "httpx==0.28.1",
 ]
 
 # 다음 단계에서 작성할 src/tradeflow_identity 패키지를 설치 대상으로 찾습니다.
