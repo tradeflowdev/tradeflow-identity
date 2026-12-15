@@ -1,6 +1,8 @@
 """거래소 계정 연결 API에서 받을 입력 형식을 정의합니다."""
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
+from decimal import Decimal
+from datetime import datetime
 
 
 class UpbitConnectionRequest(BaseModel):
@@ -21,3 +23,21 @@ class UpbitConnectionRequest(BaseModel):
         if any(character.isspace() for character in value.get_secret_value()):
             raise ValueError("API 키에는 공백을 포함할 수 없습니다.")
         return value
+
+
+class UpbitOrderPermissionProbe(BaseModel):
+    """실제 주문이 아닌 주문하기 권한 테스트에 사용할 시장가 매수 조건입니다."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    # 종목·금액의 기본값은 두지 않습니다. 실제 검증 환경에서 사용할 값을 별도로 결정합니다.
+    market: str = Field(pattern=r"^[A-Z0-9]+-[A-Z0-9]+$")
+    quote_amount: Decimal = Field(gt=0, allow_inf_nan=False)
+
+
+class UpbitConnectionStatus(BaseModel):
+    """키 원문·암호문 없이 현재 등록 여부와 마지막 검증 시각만 공개합니다."""
+
+    connected: bool
+    verified_at: datetime | None = None
+    disconnect_allowed: bool = False
+    disconnect_reason: str | None = None
